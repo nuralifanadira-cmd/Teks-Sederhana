@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Menulis Tanda Baca</title>
+    <!-- Menggunakan Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menggunakan Font Fredoka dan Nunito agar ceria dan jelas di Smart TV -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.88) translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #D1FAE5 0%, #BFDBFE 50%, #FDE68A 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.65;
+            animation: float 7s ease-in-out infinite alternate;
+        }
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 text-slate-800">
+
+    <!-- Dekorasi Gelembung Latar -->
+    <div class="blob bg-emerald-300 w-72 h-72 top-[-40px] left-[-40px]"></div>
+    <div class="blob bg-amber-300 w-80 h-80 bottom-[-50px] right-[-40px]" style="animation-delay: 2s;"></div>
+    <div class="blob bg-sky-300 w-64 h-64 top-[45%] left-[72%]" style="animation-delay: 4s;"></div>
+
+    <!-- Container Game Utama -->
+    <div class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-white p-6 sm:p-9 relative overflow-hidden">
+
+        <!-- LAYAR MULAI -->
+        <div id="start-screen" class="text-center animate-pop-in">
+            <div class="inline-flex items-center gap-2 bg-emerald-50 border-2 border-emerald-200 px-4 py-1.5 rounded-full text-emerald-700 font-bold text-sm mb-4">
+                <span>✍️</span> Game Bahasa Indonesia • Menulis
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-sky-600 to-indigo-600 mb-3">
+                Misi Menulis Tanda Baca!
+            </h1>
+            <p class="text-slate-600 font-semibold text-base sm:text-lg max-w-xl mx-auto mb-6">
+                Pilih <strong>1 dari 4 tema</strong> di bawah ini, lalu selesaikan <strong>1 misi menulis teks sederhana</strong> dengan tanda titik (.), koma (,), tanya (?), dan seru (!)!
+            </p>
+
+            <!-- Pilihan 4 Tema (Pilih 1 Saja) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <button onclick="selectTheme(0)" id="theme-btn-0" class="theme-btn btn-3d bg-emerald-50 border-2 border-emerald-400 p-3 rounded-2xl text-center transition-all">
+                    <div class="text-3xl mb-1">🏠</div>
+                    <div class="font-display font-bold text-xs sm:text-sm text-emerald-900">Di Rumah</div>
+                </button>
+                <button onclick="selectTheme(1)" id="theme-btn-1" class="theme-btn btn-3d bg-white border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-center transition-all">
+                    <div class="text-3xl mb-1">🛒</div>
+                    <div class="font-display font-bold text-xs sm:text-sm text-slate-700">Ke Pasar</div>
+                </button>
+                <button onclick="selectTheme(2)" id="theme-btn-2" class="theme-btn btn-3d bg-white border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-center transition-all">
+                    <div class="text-3xl mb-1">⚽</div>
+                    <div class="font-display font-bold text-xs sm:text-sm text-slate-700">Bermain</div>
+                </button>
+                <button onclick="selectTheme(3)" id="theme-btn-3" class="theme-btn btn-3d bg-white border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-center transition-all">
+                    <div class="text-3xl mb-1">🏫</div>
+                    <div class="font-display font-bold text-xs sm:text-sm text-slate-700">Di Sekolah</div>
+                </button>
+            </div>
+
+            <button onclick="startGame()" class="btn-3d bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-display font-bold text-2xl px-10 py-4 rounded-2xl">
+                Mulai Misi Terpilih! 🚀
+            </button>
+        </div>
+
+        <!-- LAYAR BERMAIN -->
+        <div id="play-screen" class="hidden">
+            <!-- Bar Status Atas -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b-2 border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span id="mission-badge" class="bg-emerald-100 text-emerald-800 font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">
+                        1 Misi Menulis
+                    </span>
+                    <button onclick="backToThemes()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-full text-sm transition">
+                        🔄 Ganti Tema
+                    </button>
+                    <button onclick="toggleSound()" id="sound-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-full text-sm transition">
+                        🔊 On
+                    </button>
+                </div>
+                <div id="stars-display" class="bg-amber-100 text-amber-800 font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">
+                    ⭐ Bintang: 0 / 1
+                </div>
+            </div>
+
+            <!-- Kartu Misi -->
+            <div class="bg-gradient-to-br from-emerald-50 to-sky-50 border-2 border-emerald-200 rounded-2xl p-5 mb-5">
+                <div class="flex items-start gap-3">
+                    <span id="mission-emoji" class="text-4xl">🏠</span>
+                    <div>
+                        <h2 id="mission-title" class="font-display font-bold text-xl sm:text-2xl text-emerald-900">
+                            Tema: Pengalamanku di Rumah
+                        </h2>
+                        <p id="mission-prompt" class="text-slate-700 font-semibold text-sm sm:text-base mt-1">
+                            Tulislah 2–3 kalimat sederhana tentang kegiatanmu di rumah hari ini.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Menulis -->
+            <div class="mb-4">
+                <label for="writing-area" class="block text-sm font-bold text-slate-600 mb-2">
+                    ✍️ Tulis ceritamu di bawah ini:
+                </label>
+                <textarea id="writing-area" rows="4" oninput="updateChecklist()"
+                    placeholder="Contoh: Pagi ini aku membantu ibu menyapu..."
+                    class="w-full p-4 text-base sm:text-lg font-semibold text-slate-800 bg-white border-2 border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 rounded-2xl outline-none transition resize-none shadow-inner"></textarea>
+            </div>
+
+            <!-- Checklist Tanda Baca Real-time -->
+            <div class="mb-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Target Tanda Baca dalam Misi Ini:</p>
+                <div class="flex flex-wrap gap-2">
+                    <span id="chk-titik" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-slate-500 border-2 border-slate-200 transition-all">⬜ Titik ( . )</span>
+                    <span id="chk-koma" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-slate-500 border-2 border-slate-200 transition-all">⬜ Koma ( , )</span>
+                    <span id="chk-tanya" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-slate-500 border-2 border-slate-200 transition-all">⬜ Tanya ( ? )</span>
+                    <span id="chk-seru" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-slate-500 border-2 border-slate-200 transition-all">⬜ Seru ( ! )</span>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-wrap gap-2 sm:gap-3 mb-4">
+                <button onclick="checkMission()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-base sm:text-lg">
+                    ✅ Periksa Misi
+                </button>
+                <button onclick="showHintExample()" class="btn-3d bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm sm:text-base">
+                    💡 Lihat Contoh
+                </button>
+                <button onclick="clearText()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm sm:text-base">
+                    🗑️ Hapus
+                </button>
+            </div>
+
+            <!-- Kotak Umpan Balik -->
+            <div id="feedback-box" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base mb-4 animate-pop-in"></div>
+
+            <!-- Tombol Lanjut Misi -->
+            <div class="text-right min-h-[48px]">
+                <button id="next-mission-btn" onclick="nextMission()" class="hidden btn-3d bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-600 hover:to-sky-600 text-white font-display font-bold text-lg px-7 py-2.5 rounded-xl">
+                    Misi Berikutnya ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- LAYAR SELESAI -->
+        <div id="end-screen" class="hidden text-center animate-pop-in">
+            <div class="text-6xl sm:text-7xl mb-3 animate-bounce">🏆</div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-800 mb-2">Misi Selesai!</h2>
+            <p id="end-summary" class="text-xl sm:text-2xl font-display font-bold text-emerald-600 mb-3"></p>
+            <p class="text-slate-600 font-semibold text-base sm:text-lg mb-8 max-w-md mx-auto">
+                Hebat sekali! Kamu sudah berhasil menyelesaikan misi menulis teks sederhana dengan tanda titik, koma, tanya, dan seru dengan tepat.
+            </p>
+            <button onclick="backToThemes()" class="btn-3d bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-display font-bold text-xl px-8 py-3.5 rounded-2xl">
+                Pilih Tema Lain 🔄
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Daftar 4 pilihan tema (siswa/kelompok cukup mengerjakan 1 misi saja)
+        const missions = [
+            {
+                emoji: "🏠",
+                title: "Tema: Pengalamanku di Rumah",
+                prompt: "Tulislah 2–3 kalimat sederhana tentang kegiatanmu di rumah hari ini (gunakan titik, koma, tanya, dan seru).",
+                example: "Pagi ini aku membantu ibu menyapu, mengepel, dan merapikan meja. Kamu sudah membantu orang tuamu hari ini? Ayo, kita rajin membantu di rumah!"
+            },
+            {
+                emoji: "🛒",
+                title: "Tema: Pergi ke Pasar",
+                prompt: "Ceritakan barang apa saja yang dibeli saat pergi ke pasar dalam 2–3 kalimat sederhana.",
+                example: "Aku menemani ayah membeli apel, jeruk, dan pisang di pasar. Berapa harga semua buah itu? Wah, harganya murah sekali!"
+            },
+            {
+                emoji: "⚽",
+                title: "Tema: Bermain Bersama Teman",
+                prompt: "Tulislah cerita singkat tentang permainan favoritmu bersama teman-teman!",
+                example: "Sore ini aku bermain bola, petak umpet, dan kejar-kejaran bersama Dini. Kamu mau ikut bermain dengan kami? Cepat, ayo lari ke lapangan!"
+            },
+            {
+                emoji: "🏫",
+                title: "Tema: Kegiatan di Sekolah",
+                prompt: "Tulislah 2–3 kalimat sederhana tentang kegiatan seru saat belajar di sekolah!",
+                example: "Hari ini kami membawa buku, pensil, dan penggaris ke sekolah. Siapa yang sudah selesai mengerjakan tugas? Hebat, ayo kita kumpulkan bersama!"
+            }
+        ];
+
+        let currentMission = 0;
+        let completedStars = 0;
+        let missionPassed = false;
+        let soundEnabled = true;
+
+        function selectTheme(index) {
+            currentMission = index;
+            document.querySelectorAll('.theme-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'theme-btn btn-3d bg-emerald-50 border-2 border-emerald-400 p-3 rounded-2xl text-center transition-all scale-105';
+                } else {
+                    btn.className = 'theme-btn btn-3d bg-white border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-center transition-all';
+                }
+            });
+        }
+
+        function backToThemes() {
+            document.getElementById('play-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Efek suara menggunakan Tone.js dengan timestamp eksplisit
+        function playSound(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                const now = Tone.now();
+                if (type === 'success') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.09);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.18);
+                } else if (type === 'info') {
+                    synth.triggerAttackRelease("E4", "16n", now);
+                    synth.triggerAttackRelease("G4", "16n", now + 0.08);
+                } else if (type === 'win') {
+                    ["C5", "E5", "G5", "C6"].forEach((note, i) => {
+                        synth.triggerAttackRelease(note, "8n", now + i * 0.11);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio error:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 On' : '🔇 Off';
+        }
+
+        function startGame() {
+            completedStars = 0;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('play-screen').classList.remove('hidden');
+            loadMission();
+        }
+
+        function loadMission() {
+            missionPassed = false;
+            const m = missions[currentMission];
+            document.getElementById('mission-badge').textContent = `1 Misi Menulis`;
+            document.getElementById('stars-display').textContent = `⭐ Bintang: ${completedStars} / 1`;
+            document.getElementById('mission-emoji').textContent = m.emoji;
+            document.getElementById('mission-title').textContent = m.title;
+            document.getElementById('mission-prompt').textContent = m.prompt;
+            document.getElementById('writing-area').value = '';
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-mission-btn').classList.add('hidden');
+            updateChecklist();
+        }
+
+        function updateChecklist() {
+            const text = document.getElementById('writing-area').value;
+            const rules = [
+                { id: 'chk-titik', found: text.includes('.'), label: 'Titik ( . )' },
+                { id: 'chk-koma', found: text.includes(','), label: 'Koma ( , )' },
+                { id: 'chk-tanya', found: text.includes('?'), label: 'Tanya ( ? )' },
+                { id: 'chk-seru', found: text.includes('!'), label: 'Seru ( ! )' }
+            ];
+
+            rules.forEach(rule => {
+                const el = document.getElementById(rule.id);
+                if (rule.found) {
+                    el.textContent = `✅ ${rule.label}`;
+                    el.className = 'text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-emerald-500 text-white border-2 border-emerald-600 shadow-sm transition-all';
+                } else {
+                    el.textContent = `⬜ ${rule.label}`;
+                    el.className = 'text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-slate-500 border-2 border-slate-200 transition-all';
+                }
+            });
+        }
+
+        function showHintExample() {
+            const area = document.getElementById('writing-area');
+            area.value = missions[currentMission].example;
+            playSound('info');
+            updateChecklist();
+        }
+
+        function clearText() {
+            document.getElementById('writing-area').value = '';
+            document.getElementById('feedback-box').classList.add('hidden');
+            updateChecklist();
+        }
+
+        function checkMission() {
+            const text = document.getElementById('writing-area').value.trim();
+            const fb = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-mission-btn');
+            fb.classList.remove('hidden');
+
+            if (text.length < 20) {
+                playSound('info');
+                fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base mb-4 bg-amber-100 text-amber-800 border-2 border-amber-300 animate-pop-in';
+                fb.textContent = '✍️ Tulisannya masih terlalu pendek! Yuk, buat minimal 2 kalimat sederhana dulu.';
+                return;
+            }
+
+            const missing = [];
+            if (!text.includes('.')) missing.push('titik (.)');
+            if (!text.includes(',')) missing.push('koma (,)');
+            if (!text.includes('?')) missing.push('tanya (?)');
+            if (!text.includes('!')) missing.push('seru (!)');
+
+            if (missing.length === 0) {
+                playSound('success');
+                if (!missionPassed) {
+                    missionPassed = true;
+                    completedStars = 1;
+                    document.getElementById('stars-display').textContent = `⭐ Bintang: 1 / 1`;
+                }
+                fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base mb-4 bg-emerald-100 text-emerald-800 border-2 border-emerald-300 animate-pop-in';
+                fb.textContent = '🌟 Luar biasa! Kamu berhasil menyelesaikan misi dengan keempat tanda baca lengkap!';
+                nextBtn.textContent = 'Lihat Hasil Akhir 🏆';
+                nextBtn.classList.remove('hidden');
+            } else {
+                playSound('info');
+                fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base mb-4 bg-sky-100 text-sky-800 border-2 border-sky-300 animate-pop-in';
+                fb.textContent = `👍 Bagus! Agar misi selesai, tambahkan tanda baca: ${missing.join(', ')}.`;
+            }
+        }
+
+        function nextMission() {
+            playSound('win');
+            document.getElementById('play-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+            document.getElementById('end-summary').textContent = `Bintang Terkumpul: ${completedStars} / 1 ⭐`;
+        }
+    </script>
+</body>
+</html>
